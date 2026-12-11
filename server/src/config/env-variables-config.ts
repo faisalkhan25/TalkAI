@@ -12,13 +12,15 @@ const envSchema = z.object({
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .optional(),
 
+  DATABASE_URL: z.string().min(1),
+  FRONTEND_URL: z.string().url(),
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.string().default("7d"),
+  GOOGLE_CLIENT_ID: z.string().min(1),
+  GOOGLE_CLIENT_SECRET: z.string().min(1),
+  GOOGLE_CALLBACK_URL: z.string().url(),
+
   // Uncomment as you add each feature:
-  // DATABASE_URL: z.string().url(),
-  // FRONTEND_URL: z.string().url(),
-  // JWT_SECRET: z.string().min(32),
-  // GOOGLE_CLIENT_ID: z.string().min(1),
-  // GOOGLE_CLIENT_SECRET: z.string().min(1),
-  // GOOGLE_CALLBACK_URL: z.string().url(),
   // OPENAI_API_KEY: z.string().min(1),
 });
 
