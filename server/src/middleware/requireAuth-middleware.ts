@@ -11,7 +11,7 @@ const tokenPayloadSchema = z.object({
 export const ACCESS_TOKEN_COOKIE_NAME = "access_token";
 
 export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
-  
+
   const token = req.cookies?.[ACCESS_TOKEN_COOKIE_NAME];
 
   if (typeof token !== "string" || token.length === 0) {
@@ -29,13 +29,16 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction): v
     req.user = { userId: parsed.data.userId };
     next();
   } catch (error) {
+
     if (error instanceof AppError) {
-      throw error;
+      return next(error);
     }
-    throw new AppError(
+
+    return next( new AppError(
       "Invalid or expired authentication token",
       401,
       "UNAUTHORIZED",
-    );
+    ));
+    
   }
 }

@@ -28,6 +28,11 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    refreshTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
     lastLoginAt: {
       type: Date,
       default: Date.now,
