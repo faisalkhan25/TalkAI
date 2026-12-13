@@ -6,6 +6,21 @@ export async function findUserById(userId: string): Promise<UserDocument | null>
   return UserModel.findById(userId).exec();
 }
 
+export async function findUserByIdWithRefreshToken(
+  userId: string,
+): Promise<UserDocument | null> {
+
+  return UserModel.findById(userId).select("+refreshTokenHash").exec();
+}
+ 
+export async function updateUserRefreshTokenHash(userId: string, refreshTokenHash: string | null,
+): Promise<void> {
+
+  await UserModel.findByIdAndUpdate(userId, {
+    $set: { refreshTokenHash },
+  }).exec();
+  
+}
 export async function upsertGoogleUser(profile: GoogleUserProfile): Promise<UserDocument> {
   const user = await UserModel.findOneAndUpdate(
     { googleId: profile.googleId },
