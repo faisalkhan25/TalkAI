@@ -9,6 +9,7 @@ export const REFRESH_TOKEN_COOKIE_NAME = "refresh_token";
 const isProduction = env.NODE_ENV === "production";
 
 const TEN_MINUTES_MS = 10 * 60 * 1000;
+const THREE_MINUTES_MS = 3 * 60 * 1000;
 const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -21,7 +22,7 @@ const baseCookieOptions: CookieOptions = {
 const oauthStateCookieOptions: CookieOptions = {
   ...baseCookieOptions,
   path: "/api/v1/auth",
-  maxAge: TEN_MINUTES_MS,
+  maxAge: THREE_MINUTES_MS,
 };
 
 const accessTokenCookieOptions: CookieOptions = {
