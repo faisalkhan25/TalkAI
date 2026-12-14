@@ -6,7 +6,7 @@ import { LandingNavbar } from "./components/LandingNavbar";
 import { RecallShowcase } from "./components/RecallShowcase";
 import { useThemeToggle } from "./hooks/useThemeToggle";
 
-export default function LandingPage() {
+export default function LandingFeature() {
   const { isDark, toggleTheme } = useThemeToggle();
 
   return (

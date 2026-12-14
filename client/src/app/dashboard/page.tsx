@@ -1,7 +1,5 @@
-import Dashboard from '@/features/dashboard/Dashboard'
+import DashboardFeature from '@/features/dashboard/Dashboard'
 
-const Page = () => {
-  return <Dashboard />
+export default function DashboardPage() {
+  return <DashboardFeature />
 }
-
-export default Page
