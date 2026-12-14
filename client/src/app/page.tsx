@@ -1,7 +1,7 @@
-import LandingPage from "@/features/landing/LandingPage";
+import LandingFeature from "@/features/landing/LandingPage";
 
-export default function Home() {
+export default function Page() {
   return (
-    <LandingPage />
+    <LandingFeature />
   )
 }
