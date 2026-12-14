@@ -1,5 +1,7 @@
+import LandingPage from "@/features/landing/LandingPage";
+
 export default function Home() {
   return (
-    <h1>Revisology</h1>
+    <LandingPage />
   )
 }
