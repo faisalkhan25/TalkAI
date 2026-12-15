@@ -1,16 +1,19 @@
 {
   "name": "talkai",
   "private": true,
+  "packageManager": "npm@11.9.0",
   "workspaces": [
     "client",
-    "server"
+    "server",
+    "shared"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/faisalkhan25/TalkAI.git"
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint"
   },
-  "bugs": {
-    "url": "https://github.com/faisalkhan25/TalkAI/issues"
-  },
-  "homepage": "https://github.com/faisalkhan25/TalkAI#readme"
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
 }

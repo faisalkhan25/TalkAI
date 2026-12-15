@@ -1,14 +1,16 @@
 {
-  "name": "Frontend",
+  "name": "@talkai/client",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@talkai/shared": "^1.0.0",
     "@ui-sdk/core": "^0.1.0-beta.24",
     "@ui-sdk/react": "^0.1.0-beta.24",
     "allo-font": "^1.2.3",
