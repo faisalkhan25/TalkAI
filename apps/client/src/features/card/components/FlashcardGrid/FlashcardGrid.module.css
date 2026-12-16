@@ -1,0 +1,7 @@
+@layer components {
+  .grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 204px), 1fr));
+  }
+}

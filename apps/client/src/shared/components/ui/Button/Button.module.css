@@ -1,0 +1,33 @@
+@layer primitives {
+  .primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+    transition: background-color 150ms ease, opacity 150ms ease;
+  }
+
+  .primary:hover {
+    background-color: var(--btn-primary-hover);
+  }
+
+  .primary:disabled,
+  .primary[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .soft {
+    background-color: var(--btn-soft-bg);
+    color: var(--text-primary);
+    transition: background-color 150ms ease, opacity 150ms ease;
+  }
+
+  .soft:hover {
+    background-color: var(--btn-soft-hover);
+  }
+
+  .soft:disabled,
+  .soft[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

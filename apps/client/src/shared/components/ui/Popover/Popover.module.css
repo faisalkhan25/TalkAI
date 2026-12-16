@@ -1,0 +1,31 @@
+@layer primitives {
+  .content {
+    width: 224px;
+    border-radius: 16px;
+    padding: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow:
+      0 0 0 1px var(--card-border),
+      0 16px 36px -14px rgba(0, 0, 0, 0.42);
+    transform-origin: var(--transform-origin);
+    transition: opacity 150ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .content[data-starting-style],
+  .content[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .content {
+      transition: opacity 120ms ease;
+    }
+
+    .content[data-starting-style],
+    .content[data-ending-style] {
+      transform: none;
+    }
+  }
+}

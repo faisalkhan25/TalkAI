@@ -1,0 +1,118 @@
+@layer components {
+  .card {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+  }
+
+  .card:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .headerRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .titleGroup {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .trailingGroup {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dueBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 9999px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    background-color: var(--status-today-bg);
+    color: var(--status-today-fg);
+  }
+
+  .chevron {
+    color: var(--text-muted);
+    transition: color 150ms ease;
+  }
+
+  .description {
+    margin-top: 8px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 12.5px;
+    line-height: 1.625;
+    color: var(--text-secondary);
+  }
+
+  .footer {
+    margin-top: 16px;
+  }
+
+  .statsRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  .progressTrack {
+    margin-top: 8px;
+    height: 6px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--bar-track);
+  }
+
+  .progressFill {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--curve-active);
+    transition:
+      width 620ms var(--spring-ease, ease-out),
+      background-color 250ms ease;
+  }
+
+  .progressFillComplete {
+    background-color: var(--progress-complete-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progressFill {
+      transition: none;
+    }
+  }
+}

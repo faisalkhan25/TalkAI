@@ -1,0 +1,141 @@
+@layer components {
+  .header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border-hairline);
+    background-color: color-mix(in srgb, var(--page-bg) 82%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .inner {
+    margin: 0 auto;
+    display: flex;
+    height: 64px;
+    max-width: 1160px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  .brand {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand:focus {
+    outline: none;
+  }
+
+  .logoMark {
+    display: flex;
+    height: 28px;
+    width: 28px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--logo-bg);
+    transition: background-color 200ms ease;
+  }
+
+  .brandName {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .nav {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .loginLink {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: opacity 150ms ease;
+  }
+
+  .loginLink:hover {
+    opacity: 0.7;
+  }
+
+  .signupButton {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 9999px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .signupButton:active {
+    transform: scale(0.98);
+  }
+
+  .themeToggle {
+    display: flex;
+    height: 36px;
+    width: 36px;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--toggle-border);
+    background-color: var(--toggle-bg);
+    color: var(--text-primary);
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .themeToggle:hover {
+    background-color: var(--toggle-hover);
+  }
+
+  .themeToggle:active {
+    transform: scale(0.95);
+  }
+
+  @media (min-width: 640px) {
+    .inner {
+      padding: 0 40px;
+    }
+
+    .brand {
+      gap: 10px;
+    }
+
+    .nav {
+      gap: 20px;
+    }
+
+    .signupButton {
+      padding: 8px 16px;
+    }
+  }
+}

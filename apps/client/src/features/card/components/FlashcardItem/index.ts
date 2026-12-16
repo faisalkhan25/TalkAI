@@ -1,0 +1,1 @@
+export { FlashcardItem } from "./FlashcardItem";

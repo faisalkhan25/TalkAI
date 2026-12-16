@@ -1,0 +1,24 @@
+@layer primitives {
+  .surface {
+    background-color: var(--card-bg);
+    box-shadow:
+      0 0 0 1px var(--card-border),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .interactive:hover {
+    box-shadow:
+      0 0 0 1px var(--toggle-border),
+      0 6px 18px -12px rgba(0, 0, 0, 0.28);
+  }
+
+  :global(html.dark) .surface {
+    box-shadow: 0 0 0 1px var(--card-border);
+  }
+
+  :global(html.dark) .interactive:hover {
+    background-color: var(--btn-soft-bg);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+}

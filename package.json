@@ -1,12 +1,7 @@
 {
   "name": "talkai",
   "private": true,
-  "packageManager": "npm@11.9.0",
-  "workspaces": [
-    "client",
-    "server",
-    "shared"
-  ],
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",

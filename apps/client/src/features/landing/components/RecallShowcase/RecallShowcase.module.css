@@ -1,0 +1,62 @@
+@layer components {
+  .wrapper {
+    min-width: 0;
+  }
+
+  .panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    padding: 16px;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .railContainer {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .railTrack {
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 9px;
+    width: 2px;
+    border-radius: 9999px;
+    background-color: var(--curve-track);
+  }
+
+  .railProgress {
+    position: absolute;
+    top: 20px;
+    left: 9px;
+    width: 2px;
+    transform-origin: top;
+    border-radius: 9999px;
+    background-color: var(--curve-active);
+  }
+
+  .railProgressMastered {
+    background-color: var(--accent-emerald);
+  }
+
+  .stageList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .panel {
+      padding: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wrapper {
+      grid-column: span 7 / span 7;
+    }
+  }
+}

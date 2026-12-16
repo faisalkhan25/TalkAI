@@ -1,0 +1,147 @@
+@layer components {
+  .form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    background-color: var(--answer-bg);
+    box-shadow: inset 0 0 0 1px var(--card-border);
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dropzoneIcon {
+    display: flex;
+    height: 40px;
+    width: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: var(--btn-soft-bg);
+  }
+
+  .dropzoneTitle {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .dropzoneSubtitle {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .chooseButton {
+    margin-top: 16px;
+    display: inline-flex;
+    height: 36px;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .formatsHint {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .errorMessage {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--status-overdue-fg);
+  }
+
+  .fileList {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fileItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: 12px;
+    padding: 8px 12px;
+  }
+
+  .fileCard {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: 11px;
+    padding: 8px 12px;
+    background-color: var(--answer-bg);
+    box-shadow: 0 0 0 1px var(--card-border);
+  }
+
+  .fileMeta {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fileIcon {
+    flex-shrink: 0;
+  }
+
+  .fileTextWrap {
+    min-width: 0;
+  }
+
+  .fileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .fileSize {
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  .removeButton {
+    display: flex;
+    height: 28px;
+    width: 28px;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: background-color 150ms ease;
+  }
+
+  .removeButton:hover {
+    background-color: var(--btn-soft-bg);
+  }
+
+  .actions {
+    padding-top: 4px;
+  }
+}

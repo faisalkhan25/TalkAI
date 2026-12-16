@@ -1,0 +1,67 @@
+@layer components {
+  .content {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .desktopAside {
+    display: none;
+    flex-shrink: 0;
+    padding: 10px 0 10px 10px;
+    width: 258px;
+  }
+
+  .desktopAsideCollapsed {
+    width: 76px;
+  }
+
+  .panelSurface {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: var(--panel-bg);
+    box-shadow: 0 0 0 1px var(--card-border);
+  }
+
+  .mobileOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    padding: 10px;
+  }
+
+  .mobileBackdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .mobileDrawer {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    height: 100%;
+    width: 264px;
+    max-width: 82vw;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: var(--panel-bg);
+    box-shadow: 0 0 0 1px var(--card-border);
+  }
+
+  @media (min-width: 768px) {
+    .desktopAside {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobileOverlay {
+      display: none;
+    }
+  }
+}

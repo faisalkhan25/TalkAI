@@ -1,0 +1,110 @@
+@layer components {
+  .field {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    user-select: none;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: center;
+    gap: 14px;
+    overflow: hidden;
+    padding: 16px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.65) 10%,
+      transparent 24%,
+      transparent 76%,
+      rgba(0, 0, 0, 0.65) 90%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.65) 10%,
+      transparent 24%,
+      transparent 76%,
+      rgba(0, 0, 0, 0.65) 90%,
+      rgba(0, 0, 0, 1) 100%
+    );
+  }
+
+  .card {
+    display: flex;
+    height: 68px;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 12px;
+    padding: 10px;
+    background-color: var(--bg-card-fill);
+    border: 1px solid var(--bg-card-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .shortBar {
+    height: 6px;
+    width: 28px;
+    border-radius: 9999px;
+    background-color: var(--bg-card-line);
+  }
+
+  .dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 9999px;
+    background-color: var(--bg-card-line);
+  }
+
+  .dotAccent {
+    background-color: var(--bg-card-accent);
+  }
+
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .line {
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--bg-card-line);
+  }
+
+  .lineSm {
+    width: 60%;
+  }
+
+  .lineMd {
+    width: 80%;
+  }
+
+  .lineLg {
+    width: 91.666667%;
+  }
+
+  .lineSub {
+    width: 50%;
+    opacity: 0.7;
+  }
+
+  @media (min-width: 640px) {
+    .field {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .field {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+}

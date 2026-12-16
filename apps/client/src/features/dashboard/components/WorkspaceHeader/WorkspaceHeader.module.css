@@ -1,0 +1,102 @@
+@layer components {
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    height: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .crumbButton {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 4px;
+    transition: color 150ms ease;
+  }
+
+  .crumbButton:hover {
+    color: var(--text-primary);
+  }
+
+  .crumbItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .crumbCurrent {
+    padding: 0 4px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .titleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 16px;
+    row-gap: 12px;
+  }
+
+  .titleGroup {
+    min-width: 220px;
+    flex: 1 1 0%;
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .subtitle {
+    margin-top: 4px;
+    min-height: 20px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
+
+  .actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+  }
+
+  .createButton {
+    display: inline-flex;
+    height: 36px;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .title {
+      font-size: 24px;
+    }
+
+    .actions {
+      align-self: center;
+    }
+  }
+}

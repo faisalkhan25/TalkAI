@@ -1,0 +1,67 @@
+@layer components {
+  .header {
+    display: flex;
+    height: 56px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 12px;
+  }
+
+  .headerCollapsed {
+    justify-content: center;
+  }
+
+  .brandLink {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .brandLink:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .logoMark {
+    display: flex;
+    height: 28px;
+    width: 28px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--logo-bg);
+  }
+
+  .brandName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .toggleButton {
+    display: flex;
+    height: 32px;
+    width: 32px;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: var(--text-secondary);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .toggleButton:hover {
+    background-color: var(--btn-soft-bg);
+  }
+}

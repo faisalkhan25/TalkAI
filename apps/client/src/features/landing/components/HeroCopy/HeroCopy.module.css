@@ -1,0 +1,130 @@
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heading {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+
+  .description {
+    margin-top: 16px;
+    max-width: 390px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .ctaRow {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ctaButton {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .rhythmSection {
+    margin-top: 32px;
+    width: 100%;
+    max-width: 360px;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 20px;
+    transition: border-color 200ms ease;
+  }
+
+  .rhythmLabel {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .rhythmSteps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .rhythmArrow {
+    color: var(--rhythm-arrow);
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stepFinal {
+    font-weight: 600;
+    color: var(--accent-emerald);
+  }
+
+  .stepDot {
+    height: 6px;
+    width: 6px;
+    border-radius: 9999px;
+    background-color: var(--text-primary);
+  }
+
+  .stepDotFinal {
+    background-color: var(--accent-emerald);
+  }
+
+  .dotMedium {
+    opacity: 0.7;
+  }
+
+  .dotLow {
+    opacity: 0.45;
+  }
+
+  @media (min-width: 640px) {
+    .heading {
+      font-size: 40px;
+    }
+
+    .description {
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .root {
+      grid-column: span 5 / span 5;
+    }
+
+    .heading {
+      font-size: 42px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .heading {
+      font-size: 48px;
+    }
+  }
+}

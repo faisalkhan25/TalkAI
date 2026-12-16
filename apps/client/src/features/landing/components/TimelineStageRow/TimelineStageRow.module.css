@@ -1,0 +1,185 @@
+@layer components {
+  .row {
+    position: relative;
+  }
+
+  .railNode {
+    position: absolute;
+    left: -28px;
+    top: 16px;
+    display: flex;
+    height: 20px;
+    width: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .railNodeReached {
+    border-color: transparent;
+    background-color: var(--curve-active);
+  }
+
+  .railNodeMastered {
+    border-color: transparent;
+    background-color: var(--accent-emerald);
+  }
+
+  .railDot {
+    height: 6px;
+    width: 6px;
+    border-radius: 9999px;
+    background-color: var(--text-muted);
+  }
+
+  .railDotReached {
+    background-color: var(--dot-stroke);
+  }
+
+  .beam {
+    border-radius: 16px;
+    transition: box-shadow 200ms ease;
+  }
+
+  .beamActive {
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.14);
+  }
+
+  .cardButton {
+    display: block;
+    min-height: 44px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 16px;
+    border: 1px solid var(--panel-border);
+    background-color: color-mix(in srgb, var(--card-bg) 55%, transparent);
+    padding: 12px 14px;
+    text-align: left;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .cardButtonActive {
+    border-color: var(--card-border);
+    background-color: var(--card-bg);
+  }
+
+  .topRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 6px;
+  }
+
+  .metaGroup {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+  }
+
+  .dayLabel {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
+
+  .dayLabelActive {
+    color: var(--text-primary);
+  }
+
+  .tag {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: 9999px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .badgePast {
+    color: var(--text-secondary);
+  }
+
+  .badgeAmber {
+    background-color: var(--accent-amber-soft);
+    color: var(--accent-amber);
+  }
+
+  .badgeEmerald {
+    background-color: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+  }
+
+  .expandWrapper {
+    overflow: hidden;
+  }
+
+  .expandBody {
+    padding-top: 10px;
+  }
+
+  .stageTitle {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .answerBox {
+    margin-top: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--answer-border);
+    background-color: var(--answer-bg);
+    padding: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .footerRow {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 6px;
+    font-size: 12px;
+  }
+
+  .chipText {
+    min-width: 0;
+    color: var(--text-muted);
+  }
+
+  .nextReturn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: 8px;
+    background-color: var(--tag-bg);
+    padding: 2px 8px;
+    font-weight: 500;
+    color: var(--tag-fg);
+  }
+
+  @media (min-width: 640px) {
+    .cardButton {
+      padding: 12px 16px;
+    }
+  }
+}
