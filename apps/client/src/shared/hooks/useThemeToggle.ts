@@ -22,7 +22,7 @@ export function useThemeToggle() {
       localStorage.setItem(THEME_STORAGE_KEY, nextMode);
     }
     catch {
-
+      
     }
   }
 
