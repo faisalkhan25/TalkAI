@@ -1,48 +1,28 @@
 "use client";
 
-import type { DemoUserProfile } from "@/demo-data";
-import type { Flashcard } from "@/features/card/types";
-import type { Deck } from "@/features/decks/types";
+import { IconFolderOpenFillDuo18 } from "nucleo-ui-essential-fill-duo-18";
 import { cn } from "@/shared/lib/cn";
 import { SPRING } from "@/shared/utils/springEase";
+import { SidebarActionButton } from "../SidebarActionButton";
 import { SidebarBrandHeader } from "../SidebarBrandHeader";
-import { SidebarCreateDock } from "../SidebarCreateDock";
 import { SidebarDeckList } from "../SidebarDeckList";
 import { SidebarUserFooter } from "../SidebarUserFooter";
 import styles from "./DashboardSidebar.module.css";
 
 interface DashboardSidebarProps {
-  user: DemoUserProfile;
-  activeDeck: Deck | null;
-  parentDeck: Deck | null;
-  subDecks: Deck[];
-  allDecks: Deck[];
-  cards: Flashcard[];
   isCollapsed: boolean;
   isMobileOpen: boolean;
-  isDark: boolean;
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
-  onSelectDeck: (deckId: string | null) => void;
-  onOpenCreateDeck: () => void;
-  onToggleTheme: () => void;
+  onCreateDeck?: () => void;
 }
 
 export function DashboardSidebar({
-  user,
-  activeDeck,
-  parentDeck,
-  subDecks,
-  allDecks,
-  cards,
   isCollapsed,
   isMobileOpen,
-  isDark,
   onToggleCollapse,
   onCloseMobile,
-  onSelectDeck,
-  onOpenCreateDeck,
-  onToggleTheme,
+  onCreateDeck,
 }: DashboardSidebarProps) {
   const renderSidebarContent = (collapsed: boolean, isMobileDrawer: boolean) => (
     <div className={styles.content}>
@@ -52,28 +32,19 @@ export function DashboardSidebar({
         onToggleCollapse={isMobileDrawer ? onCloseMobile : onToggleCollapse}
       />
 
-      <SidebarDeckList
-        activeDeck={activeDeck}
-        parentDeck={parentDeck}
-        subDecks={subDecks}
-        allDecks={allDecks}
-        cards={cards}
-        isCollapsed={collapsed}
-        isDark={isDark}
-        onSelectDeck={onSelectDeck}
-      />
+      <SidebarDeckList isCollapsed={collapsed} />
 
-      <SidebarCreateDock
-        isCollapsed={collapsed}
-        onOpenCreateDeck={onOpenCreateDeck}
-      />
+      <div className={styles.createDock}>
+        <SidebarActionButton
+          label="Create deck"
+          isCollapsed={collapsed}
+          emphasis="primary"
+          icon={<IconFolderOpenFillDuo18 size={16} aria-hidden="true" />}
+          onClick={() => onCreateDeck?.()}
+        />
+      </div>
 
-      <SidebarUserFooter
-        user={user}
-        isCollapsed={collapsed}
-        isDark={isDark}
-        onToggleTheme={onToggleTheme}
-      />
+      <SidebarUserFooter isCollapsed={collapsed} />
     </div>
   );
 

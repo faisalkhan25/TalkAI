@@ -26,6 +26,12 @@
     box-shadow: 0 0 0 1px var(--card-border);
   }
 
+  .createDock {
+    flex-shrink: 0;
+    border-top: 1px solid var(--border-hairline);
+    padding: 10px;
+  }
+
   .mobileOverlay {
     position: fixed;
     inset: 0;

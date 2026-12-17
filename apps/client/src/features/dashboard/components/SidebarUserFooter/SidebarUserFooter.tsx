@@ -11,33 +11,31 @@ import {
   IconUserFillDuo18,
   IconWallet2FillDuo18,
 } from "nucleo-ui-essential-fill-duo-18";
-import type { DemoUserProfile } from "@/demo-data";
-import { getAccentIconColor } from "@/features/decks/utils/deckHierarchyHelpers";
 import {
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
 } from "@/shared/components/ui/Popover";
+import { useThemeToggle } from "@/shared/hooks/useThemeToggle";
 import { cn } from "@/shared/lib/cn";
 import { SPRING } from "@/shared/utils/springEase";
 import styles from "./SidebarUserFooter.module.css";
 
 interface SidebarUserFooterProps {
-  user: DemoUserProfile;
   isCollapsed: boolean;
-  isDark: boolean;
-  onToggleTheme: () => void;
+  fullName?: string;
+  planLabel?: string;
+  initials?: string;
 }
 
 export function SidebarUserFooter({
-  user,
   isCollapsed,
-  isDark,
-  onToggleTheme,
+  fullName = "Account",
+  planLabel = "Free",
+  initials = "U",
 }: SidebarUserFooterProps) {
-  const referColor = getAccentIconColor("blue", isDark);
-  const logoutColor = getAccentIconColor("red", isDark);
+  const { isDark, toggleTheme } = useThemeToggle();
 
   return (
     <div className={styles.footer}>
@@ -47,13 +45,13 @@ export function SidebarUserFooter({
           className={cn(styles.trigger, isCollapsed && styles.triggerCollapsed)}
         >
           <span className={styles.avatar} aria-hidden="true">
-            {user.initials}
+            {initials}
           </span>
 
           {!isCollapsed && (
             <div className={styles.userMeta}>
-              <p className={styles.userName}>{user.fullName}</p>
-              <p className={styles.planLabel}>{user.planLabel}</p>
+              <p className={styles.userName}>{fullName}</p>
+              <p className={styles.planLabel}>{planLabel}</p>
             </div>
           )}
         </PopoverTrigger>
@@ -96,7 +94,7 @@ export function SidebarUserFooter({
 
           <div className={styles.divider} />
 
-          <PopoverClose className={styles.menuItem} style={{ color: referColor }}>
+          <PopoverClose className={styles.menuItem}>
             <span className={styles.menuItemLeading}>
               <IconWallet2FillDuo18 size={16} aria-hidden="true" />
               <span>Refer &amp; Earn</span>
@@ -113,7 +111,7 @@ export function SidebarUserFooter({
 
             <Switch
               checked={isDark}
-              onCheckedChange={() => onToggleTheme()}
+              onCheckedChange={() => toggleTheme()}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               className={styles.switchTrack}
             >
@@ -160,7 +158,7 @@ export function SidebarUserFooter({
 
           <div className={styles.divider} />
 
-          <PopoverClose className={styles.menuItem} style={{ color: logoutColor }}>
+          <PopoverClose className={styles.menuItem}>
             <span className={styles.menuItemLeading}>
               <IconArrowDoorOut3FillDuo18 size={16} aria-hidden="true" />
               <span>Logout</span>
