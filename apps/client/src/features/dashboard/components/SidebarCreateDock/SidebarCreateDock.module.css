@@ -1,7 +1,0 @@
-@layer components {
-  .dock {
-    flex-shrink: 0;
-    border-top: 1px solid var(--border-hairline);
-    padding: 10px;
-  }
-}

@@ -1,65 +1,38 @@
 "use client";
 
-import {
-  EmptyCardsState,
-  FlashcardGrid,
-  type Flashcard,
-  type ReviewIntervalOption,
-} from "@/features/card";
-import type { Deck } from "@/features/decks/types";
+import { useState, type ReactNode } from "react";
+import { EmptyCardsState } from "@/features/card";
 import type { WorkspaceFilter } from "../../types";
 import { WorkspaceHeader } from "../WorkspaceHeader";
 import styles from "./DeckWorkspace.module.css";
 
 interface DeckWorkspaceProps {
-  userFirstName: string;
-  activeDeck: Deck | null;
-  breadcrumb: Deck[];
-  cards: Flashcard[];
-  totalDueCount: number;
-  dueDeckCount: number;
-  filter: WorkspaceFilter;
-  revealedCardIds: Set<string>;
-  isDark: boolean;
-  onFilterChange: (next: WorkspaceFilter) => void;
-  onNavigateDeck: (deckId: string | null) => void;
-  onToggleReveal: (cardId: string) => void;
-  onRateCard: (cardId: string, interval: ReviewIntervalOption) => void;
-  onOpenCreateCard: () => void;
+  title?: string;
+  subtitle?: string;
+  onOpenCreateCard?: () => void;
+  children?: ReactNode;
 }
 
 export function DeckWorkspace({
-  userFirstName,
-  activeDeck,
-  breadcrumb,
-  cards,
-  totalDueCount,
-  dueDeckCount,
-  filter,
-  revealedCardIds,
-  isDark,
-  onFilterChange,
-  onNavigateDeck,
-  onToggleReveal,
-  onRateCard,
+  title,
+  subtitle,
   onOpenCreateCard,
+  children,
 }: DeckWorkspaceProps) {
+  const [filter, setFilter] = useState<WorkspaceFilter>("all");
+
   return (
     <main className={styles.main}>
       <div className={styles.inner}>
         <WorkspaceHeader
-          userFirstName={userFirstName}
-          activeDeck={activeDeck}
-          breadcrumb={breadcrumb}
-          totalDueCount={totalDueCount}
-          dueDeckCount={dueDeckCount}
+          title={title}
+          subtitle={subtitle}
           filter={filter}
-          onFilterChange={onFilterChange}
-          onNavigateDeck={onNavigateDeck}
+          onFilterChange={setFilter}
           onOpenCreateCard={onOpenCreateCard}
         />
 
-        {cards.length === 0 ? (
+        {children ?? (
           <EmptyCardsState
             title={
               filter === "due"
@@ -71,15 +44,7 @@ export function DeckWorkspace({
                 ? "Every card in this deck is solved or scheduled for a later date."
                 : "Add a flashcard to start practicing recall in this deck."
             }
-            onCreateCard={onOpenCreateCard}
-          />
-        ) : (
-          <FlashcardGrid
-            cards={cards}
-            revealedCardIds={revealedCardIds}
-            isDark={isDark}
-            onToggleReveal={onToggleReveal}
-            onRateCard={onRateCard}
+            onCreateCard={() => onOpenCreateCard?.()}
           />
         )}
       </div>
