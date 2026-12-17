@@ -4,3 +4,9 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+permissions:
+  "@reduxjs/toolkit":
+    skills: false
+  "@ui-sdk/core":
+    skills: false
