@@ -11,6 +11,7 @@ interface ThemeProviderProps {
 
 
 export function ThemeProviderToHtml({children}: ThemeProviderProps) {
+    
     const mode = useAppSelector((state) => state.theme.mode);
     const isLoaded = useAppSelector((state) => state.theme.isLoaded);
 
