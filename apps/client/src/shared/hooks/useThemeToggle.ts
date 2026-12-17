@@ -7,9 +7,10 @@ import {
   useAppSelector,
 } from "@/providers";
 import { THEME_STORAGE_KEY } from "../constants/theme";
+import { useSyncExternalStore } from "react";
 
 export function useThemeToggle() {
-  
+
   const mode = useAppSelector((state) => state.theme.mode);
   const dispatch = useAppDispatch();
 
@@ -17,16 +18,23 @@ export function useThemeToggle() {
     const nextMode: ThemeMode = mode === "dark" ? "light" : "dark";
     dispatch(setTheme(nextMode));
 
-    try{
+    try {
       localStorage.setItem(THEME_STORAGE_KEY, nextMode);
     }
-    catch{
+    catch {
 
     }
   }
 
+  const emptySubscribe = () => () => { }; 
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,   
+    () => false   
+  );
+
   return {
-    isDark: mode === "dark",
+    isDark: isHydrated && mode === "dark",
     toggleTheme,
   };
 }

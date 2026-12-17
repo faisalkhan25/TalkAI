@@ -17,9 +17,7 @@ export function ThemeProviderToHtml({children}: ThemeProviderProps) {
     const dispatch = useAppDispatch();
 
     useEffect(() => {
-
         let initialTheme: ThemeMode = "light";
-
         try{
             const saved = localStorage.getItem(THEME_STORAGE_KEY);
             if(saved === 'dark') {
@@ -29,9 +27,7 @@ export function ThemeProviderToHtml({children}: ThemeProviderProps) {
         catch{
 
         }
-
         dispatch(setTheme(initialTheme));
-
     }, [dispatch]);
 
 

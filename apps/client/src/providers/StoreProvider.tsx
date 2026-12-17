@@ -9,6 +9,7 @@ interface StoreProviderProps {
 }
 
 export function StoreProvider({ children }: StoreProviderProps) {
+  
   const storeRef = useRef<AppStore | null>(null);
 
   if(!storeRef.current) {
