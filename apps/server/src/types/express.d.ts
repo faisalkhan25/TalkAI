@@ -1,9 +1,12 @@
+import type { auth } from "../config/auth.js";
+
+type AuthSession = typeof auth.$Infer.Session;
+
 declare global {
   namespace Express {
     interface Request {
-      user?: {
-        userId: string;
-      };
+      user?: AuthSession["user"];
+      session?: AuthSession["session"];
     }
   }
 }
