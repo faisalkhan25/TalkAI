@@ -42,7 +42,7 @@ export function LandingNavbar({ isDark, onToggleTheme }: LandingNavbarProps) {
           </Link>
 
           <Link
-            href="/signup"
+            href="/register"
             className={cn(buttonStyles.primary, styles.signupButton)}
           >
             Join for free

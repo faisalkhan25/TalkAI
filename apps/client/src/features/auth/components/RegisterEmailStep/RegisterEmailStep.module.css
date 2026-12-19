@@ -1,0 +1,11 @@
+@layer components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .submit {
+    margin-top: 4px;
+  }
+}

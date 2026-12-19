@@ -1,0 +1,59 @@
+@layer components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .metaRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+
+  .timerText {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timerValue {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .resendButton {
+    border: 0;
+    padding: 2px 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-cobalt);
+    cursor: pointer;
+    transition: opacity 150ms ease, color 150ms ease;
+  }
+
+  .resendButton:hover:not(:disabled) {
+    opacity: 0.78;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .resendButton:focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .resendButton:disabled {
+    cursor: not-allowed;
+    color: var(--text-muted);
+  }
+}

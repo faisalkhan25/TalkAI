@@ -27,7 +27,7 @@ export function HeroCopy() {
 
       <div className={styles.ctaRow}>
         <Link
-          href="/signup"
+          href="/register"
           className={cn(buttonStyles.soft, styles.ctaButton)}
         >
           Start remembering
