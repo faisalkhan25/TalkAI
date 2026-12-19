@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import "allo-font";
 import { StoreProvider, ThemeProviderToHtml } from "@/providers";
 import "@/styles/globals.css";
 import { THEME_STORAGE_KEY } from "@/shared/constants/theme";
